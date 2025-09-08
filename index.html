@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Art Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    /* --- Icon Styles --- */
+    :root {
+        --glow-color-1: #00ffff; /* Cyan */
+        --glow-color-2: #ff00ff; /* Magenta */
+        --glow-color-3: #adff2f; /* Green-Yellow */
+        --glow-color-4: #ff9900; /* Orange */
+        --glow-color-5: #ff4500; /* OrangeRed */
+        --glow-color-6: #ffffff; /* White */
+    }
+
+    body, html {
+        font-family: 'Orbitron', sans-serif;
+        background-color: #0a041a;
+    }
+    
+    .hero {
+        position: relative; /* Container for the icons */
+        overflow: hidden; /* Prevents icons from overflowing */
+        background-image: 
+            radial-gradient(circle at 15% 15%, rgba(173, 47, 255, 0.2) 0%, transparent 30%),
+            radial-gradient(circle at 85% 80%, rgba(0, 255, 255, 0.2) 0%, transparent 30%);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .icon {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        stroke-width: 2;
+        fill: none;
+        opacity: 0.8;
+        animation: float 10s infinite ease-in-out;
+        z-index: 1; /* Below content */
+    }
+
+    .hero .content {
+        z-index: 2; /* Above icons */
+        position: relative;
+        backdrop-filter: blur(5px);
+        padding: 2rem 3rem;
+    }
+
+    .hero h1 {
+        font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+    background: linear-gradient(
+    90deg,
+    #00f5ff, /* cyan */
+    #ff00ff, /* magenta */
+    #00ff88, /* mint green */
+    #ffea00, /* neon yellow */
+    #ff4500, /* neon orange */
+    #ff1493, /* deep pink */
+    #00f5ff  /* back to cyan for smooth looping */
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neonShift 10s infinite linear;
+    }
+    
+@keyframes neonShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+    
+ 
+/* Futuristic Button */
+.btn {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  box-shadow: 0 0 20px #6366f1;
+  transform: translateY(-3px);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+}
+.scroll-indicator span {
+  display: block;
+  width: 30px;
+  height: 50px;
+  border: 2px solid #60a5fa;
+  border-radius: 25px;
+  position: relative;
+}
+.scroll-indicator span::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #60a5fa;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: scroll 1.5s infinite;
+}
+@keyframes scroll {
+  0% { top: 10px; opacity: 1; }
+  50% { top: 25px; opacity: 0.5; }
+  100% { top: 35px; opacity: 0; }
+}
+main{
+  margin: 2.5rem 6rem;
+
+}
+    /* --- Individual Icon Styles & Positions --- */
+    #icon-brush { top: 15%; left: 10%; stroke: var(--glow-color-1); filter: drop-shadow(0 0 8px var(--glow-color-1)); animation-duration: 12s; }
+    #icon-palette { top: 20%; right: 15%; stroke: var(--glow-color-2); filter: drop-shadow(0 0 8px var(--glow-color-2)); animation-duration: 9s; animation-delay: -3s; }
+    #icon-scissors { bottom: 15%; left: 20%; stroke: var(--glow-color-3); filter: drop-shadow(0 0 8px var(--glow-color-3)); animation-duration: 11s; animation-delay: -5s; }
+    #icon-spray { bottom: 25%; right: 10%; stroke: var(--glow-color-4); filter: drop-shadow(0 0 8px var(--glow-color-4)); animation-duration: 13s; animation-delay: -1s; }
+    #icon-pencil { bottom: 50%; left: 5%; stroke: var(--glow-color-5); filter: drop-shadow(0 0 8px var(--glow-color-5)); animation-duration: 10s; animation-delay: -2s; }
+    #icon-ruler { top: 55%; right: 5%; stroke: var(--glow-color-6); filter: drop-shadow(0 0 8px var(--glow-color-6)); animation-duration: 14s; animation-delay: -4s; }
+
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-25px) rotate(10deg); }
+        100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .icon { width: 40px; height: 40px; }
+        #icon-brush { top: 5%; left: 5%; }
+        #icon-palette { top: 10%; right: 5%; }
+        #icon-scissors { bottom: 5%; left: 10%; }
+        #icon-spray { bottom: 10%; right: 5%; }
+        #icon-pencil { bottom: 30%; left: 5%; }
+        #icon-ruler { top: 35%; right: 5%; }
+        .hero h1 { font-size: 2rem; }
+    }
+
+</style>
+<body>
+    <!-- 🔹 Hero Section -->
+    <section class="hero">
+        <!-- Floating Art Icons -->
+        <svg id="icon-brush" class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2a2 2 0 0 1 2 2v2h-2V2Z" /><path d="M6 6h12" /><path d="M12 2v4" /><path d="m18 6-4-4" /><path d="m6 6 4-4" /><path d="M14 10v4h-4v-4" /><path d="M10 10v10a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V10" /><path d="M6 14h.01" /><path d="M18 14h.01" /></svg>
+        <svg id="icon-palette" class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M12 2a10 10 0 0 0-4.3 19.35"/><path d="M12 2a10 10 0 0 1 4.3 19.35"/></svg>
+        <svg id="icon-scissors" class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><line x1="20" y1="4" x2="8.12" y2="15.88" /><line x1="14.47" y1="14.48" x2="20" y2="20" /><line x1="8.12" y1="8.12" x2="12" y2="12" /></svg>
+        <svg id="icon-spray" class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.5V6.4a.4.4 0 0 0-.4-.4h-4.2a.4.4 0 0 0-.4.4V10H10"/><path d="M18 10h2v4h-2"/><path d="M6 10H4v4h2"/><path d="m14 10-1.2-3.8c-.2-.7-.8-1.2-1.5-1.2h-2.6c-.7 0-1.3.5-1.5 1.2L6 10"/><rect x="4" y="10" width="16" height="10" rx="2"/></svg>
+        <svg id="icon-pencil" class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path><path d="m15 5 4 4"></path></svg>
+        <svg id="icon-ruler" class="icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L3 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0L15.3 9"/><path d="m12 15 6-6"/><path d="m3 21 8-8"/><path d="m8 12 4-4"/></svg>
+
+        <div class="content">
+            <h1>
+                <span>Exploring Art</span><br />
+                Through Code
+            </h1>
+            <p>
+                A futuristic gallery showcasing digital masterpieces, portraits, and mandala artworks
+            </p>
+            <button class="btn" onclick="location.href='#arts'">Explore Gallery</button>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+<main>
+<section class="controls" aria-label="Gallery controls" id="arts">
+        <div class="search" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input id="searchInput" type="search" placeholder="Search title or description…" autocomplete="off" />
+        </div>
+        <div class="chips" role="toolbar" aria-label="Categories">
+            <button class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="Portrait">Portraits</button>
+            <button class="chip" data-filter="Sketch">Sketches</button>
+            <button class="chip" data-filter="Mandala">Mandala</button>
+            <button class="chip" data-filter="Colored">Colored</button>
+            <button class="chip" data-filter="Craft">Craft</button>
+            <button class="chip" data-filter="Wall">Wall-Art</button>
+            <button class="chip" data-filter="Line">Line-Art</button>
+        </div>
+    </section>
+
+    <!-- Grid -->
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <!-- Modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+        <div class="modal-content">
+            <img id="modalImg" class="modal-img" alt="Selected artwork" />
+            <div class="modal-info">
+                <div>
+                    <div id="modalTitle" class="modal-title">Title</div>
+                    <div id="modalDesc" class="modal-desc">Description</div>
+                </div>
+                <div class="modal-actions">
+                    <button class="icon-btn" id="prevBtn" title="Previous (←)">&#10094;</button>
+                    <button class="icon-btn" id="nextBtn" title="Next (→)">&#10095;</button>
+                    <button class="icon-btn close" id="closeBtn" title="Close (Esc)">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+</main>
+  <script>
+    // ====== 1) YOUR ARTWORK DATA (replace src with your file paths) ======
+    const imageData = [
+   { id: 1, title: "Grandfather’s Dignity", category: "Portrait", src: "img/p1.webp", desc: "A detailed pencil sketch portraying wisdom, calmness, and the grace of an elder figure.", w: 1080, h: 1350 },
+{ id: 2, title: "Cherished Bond", category: "Colored", src: "img/p_color1.webp", desc: "A vibrant portrait of a Brother and Sister, capturing joy, and togetherness.", w: 1080, h: 1350 },
+{ id: 3, title: "Divine Krishna", category: "Sketch", src: "img/sketch.webp", desc: "An expressive artwork of Lord Krishna with bright, bold colors and intricate details.", w: 1200, h: 900 },
+{ id: 4, title: "Ardhanarishwara", category: "Sketch", src: "img/sketch7.webp", desc: "A symbolic sketch of Ardhanarishwara, combining devotion with sacred geometry.", w: 1200, h: 900 },
+{ id: 5, title: "Smiling Soul", category: "Portrait", src: "img/p19.webp", desc: "A graceful pencil sketch of a woman radiating happiness and inner peace.", w: 1080, h: 1350 },
+{ id: 6, title: "Royal Steed", category: "Colored", src: "img/color2.webp", desc: "A colorful artwork of a decorated Cow, symbolizing strength, royalty, and tradition.", w: 1080, h: 1350 },
+{ id: 7, title: "Abstract Expression", category: "Sketch", src: "img/sketch6.webp", desc: "A portrait created with abstract line patterns, showing creativity and modern thought.", w: 1200, h: 900 },
+{ id: 8, title: "Traditional Grace", category: "Portrait", src: "img/p0.webp", desc: "A pencil portrait of a woman in traditional attire, expressing elegance and strength.", w: 1080, h: 1350 },
+{ id: 9, title: "Divine Eye", category: "Sketch", src: "img/sketch9.webp", desc: "A close-up sketch of Lord Ganesha’s eye with floral patterns, symbolizing divine vision and purity.", w: 1200, h: 900 },
+{ id: 10, title: "Serene Gentleman", category: "Portrait", src: "img/p20.webp", desc: "A graphite portrait of a man, capturing calm strength and gentle dignity.", w: 1080, h: 1350 },
+{ id: 11, title: "Krishna Vibrance", category: "Colored", src: "img/color4.webp", desc: "A vibrant colored artwork of Lord Krishna, adorned with intricate details and radiant expressions.", w: 1080, h: 1350 },
+{ id: 12, title: "Moonlit Embrace", category: "Sketch", src: "img/sketch3.webp", desc: "A dreamy sketch of a woman beneath the moon, holding flowers, surrounded by cosmic beauty.", w: 1200, h: 900 },
+{ id: 13, title: "Sacred Venkateswara", category: "Craft", src: "img/craft5.webp", desc: "A traditional artwork of Lord Venkateswara, created with devotion and intricate symbolic patterns.", w: 1080, h: 1350 },
+{ id: 14, title: "Kathakali Spirit", category: "Colored", src: "img/color22.webp", desc: "A colorful rendering of a Kathakali mask, reflecting cultural richness and dramatic expression.", w: 1080, h: 1350 },
+{ id: 15, title: "Charming Youth", category: "Portrait", src: "img/p17.webp", desc: "A pencil portrait of a young man with a joyful smile, sketched with confident strokes.", w: 1080, h: 1350 },
+{ id: 16, title: "Lotus Grace", category: "Colored", src: "img/color9.webp", desc: "A beautiful colored portrait of a woman in traditional attire, surrounded by lotuses and vibrant hues.", w: 1080, h: 1350 },
+{ id: 17, title:"Urban Strokes", category:"Sketch", src:"img/sketch4.webp", desc:"Dynamic sketch capturing city flow.", w:1200, h:900 },
+{ id: 18, title:"Mandala Infinity", category:"Mandala", src:"img/m1.webp", desc:"Radiating symmetry with fine pen work.", w:1200, h:1200 },
+{ id: 19, title:"Silent Gaze", category:"Portrait", src:"img/p18.webp", desc:"Charcoal portrait emphasizing emotion.", w:1080, h:1350 },
+{ id: 20, title:"Dreamscape Glow", category:"Colored", src:"img/color12.webp", desc:"Vivid hues with dreamy ambience.", w:1080, h:1350 },
+{ id: 21, title:"City Draft", category:"Sketch", src:"img/sketch5.webp", desc:"Loose structural sketch of buildings.", w:1200, h:900 },
+{ id: 22, title:"Handmade Spirit", category:"Craft", src:"img/craft2.webp", desc:"Crafted details with textured strokes.", w:1200, h:900 },
+{ id: 23, title:"Linear Flow", category:"Sketch", src:"img/sketch11.webp", desc:"Abstract lines forming rhythmic patterns.", w:1200, h:900 },
+{ id: 24, title:"Soft Portrait", category:"Portrait", src:"img/p2.webp", desc:"Gentle graphite work highlighting softness.", w:1080, h:1350 },
+{ id: 25, title:"Scarlet Depths", category:"Colored", src:"img/color14.webp", desc:"Intense tones blending dramatic shades.", w:1080, h:1350 },
+{ id: 26, title:"Street Lines", category:"Sketch", src:"img/sketch8.webp", desc:"Urban sketch with raw perspective.", w:1200, h:900 },
+{ id: 27, title:"Wall Texture", category:"Wall", src:"img/wall-2.webp", desc:"Wall art blending rough and soft tones.", w:1200, h:900 },
+{ id: 28, title:"Dark Reflection", category:"Portrait", src:"img/p3.webp", desc:"Charcoal shadows conveying deep thought.", w:1080, h:1350 },
+{ id: 29, title:"Amber Shades", category:"Colored", src:"img/color13.webp", desc:"Warm colors glowing with energy.", w:1080, h:1350 },
+{ id: 30, title:"Divine Sketch", category:"Sketch", src:"img/ganesha.webp", desc:"Spiritual artwork with detailed strokes.", w:1200, h:900 },
+{ id: 31, title:"Craft Essence", category:"Craft", src:"img/craft4.webp", desc:"Textured craftwork with earthy tones.", w:1200, h:900 },
+{ id: 32, title:"Focused Soul", category:"Portrait", src:"img/p4.webp", desc:"Bold charcoal portrait with emotion.", w:1080, h:1350 },
+{ id: 33, title:"Emerald Glow", category:"Colored", src:"img/color5.webp", desc:"Fresh green tones radiating vibrance.", w:1080, h:1350 },
+{ id: 34, title:"Graphite Calm", category:"Portrait", src:"img/p5.webp", desc:"Subtle shades revealing calm mood.", w:1080, h:1350 },
+{ id: 35, title:"Crimson Flow", category:"Colored", src:"img/color3.webp", desc:"Bold red hues expressing passion.", w:1080, h:1350 },
+{ id: 36, title:"Architect Sketch", category:"Sketch", src:"img/sketch8.webp", desc:"Strong strokes showing building forms.", w:1200, h:900 },
+{ id: 37, title:"Shadowed Vision", category:"Portrait", src:"img/p6.webp", desc:"Charcoal shadows shaping personality.", w:1080, h:1350 },
+{ id: 38, title:"Golden Tone", category:"Colored", src:"img/color5.webp", desc:"Vibrant warm tones in harmony.", w:1080, h:1350 },
+{ id: 39, title:"Emotive Silence", category:"Portrait", src:"img/p7.webp", desc:"Charcoal piece conveying deep silence.", w:1080, h:1350 },
+{ id: 40, title:"Ocean Breeze", category:"Colored", src:"img/color6.webp", desc:"Cool blue shades radiating freshness.", w:1080, h:1350 },
+{ id: 41, title:"Linear Motion", category:"Line", src:"img/line1.webp", desc:"Flowing lines suggesting dynamic motion.", w:1200, h:900 },
+{ id: 42, title:"Crimson Portrait", category:"Colored", src:"img/c23.webp", desc:"Portrait enriched with scarlet accents.", w:1080, h:1350 },
+{ id: 43, title:"Quiet Strength", category:"Portrait", src:"img/p9.webp", desc:"Soft graphite tones with subtle depth.", w:1080, h:1350 },
+{ id: 44, title:"Rose Glow", category:"Colored", src:"img/color7.webp", desc:"Warm rose shades radiating softness.", w:1080, h:1350 },
+{ id: 45, title:"Charcoal Mood", category:"Portrait", src:"img/p10.webp", desc:"Dark tones expressing inner mood.", w:1080, h:1350 },
+{ id: 46, title:"Azure Bloom", category:"Colored", src:"img/color8.webp", desc:"Fresh blue shades with energy.", w:1080, h:1350 },
+{ id: 47, title:"Crafted Touch", category:"Craft", src:"img/craft6.webp", desc:"Artistic craft blending textures.", w:1200, h:900 },
+{ id: 48, title:"Ruby Shine", category:"Colored", src:"img/color21.webp", desc:"Deep ruby tones glowing with warmth.", w:1080, h:1350 },
+{ id: 49, title:"Charcoal Soul", category:"Portrait", src:"img/p11.webp", desc:"Bold shadows capturing human spirit.", w:1080, h:1350 },
+{ id: 50, title:"Golden Flame", category:"Colored", src:"img/color10.webp", desc:"Radiant golden shades symbolizing energy.", w:1080, h:1350 },
+{ id: 51, title:"Graphite Charm", category:"Portrait", src:"img/p12.webp", desc:"Soft graphite rendering elegance.", w:1080, h:1350 },
+{ id: 52, title:"Scarlet Vision", category:"Colored", src:"img/color19.webp", desc:"Red tones highlighting intensity.", w:1080, h:1350 },
+{ id: 53, title:"Craft Illusion", category:"Craft", src:"img/craft3.webp", desc:"Detailed craft with artistic depth.", w:1080, h:1350 },
+{ id: 54, title:"Abstract Lines", category:"Line", src:"img/line2.webp", desc:"Creative linework forming abstract art.", w:1200, h:900 },
+{ id: 55, title:"Craft Motion", category:"Craft", src:"img/craft7.webp", desc:"Vibrant craft with moving patterns.", w:1200, h:900 },
+{ id: 56, title:"Shadow Portrait", category:"Portrait", src:"img/p13.webp", desc:"Charcoal design with bold contrasts.", w:1080, h:1350 },
+{ id: 57, title:"Emerald Dream", category:"Colored", src:"img/color15.webp", desc:"Deep greens with glowing balance.", w:1080, h:1350 },
+{ id: 58, title:"Charcoal Whisper", category:"Portrait", src:"img/p14.webp", desc:"Silent strokes shaping emotion.", w:1080, h:1350 },
+{ id: 59, title:"Amber Harmony", category:"Colored", src:"img/color16.webp", desc:"Amber shades blending softly.", w:1080, h:1350 },
+{ id: 60, title:"Graphite Soul", category:"Portrait", src:"img/p15.webp", desc:"Graphite tones giving life to form.", w:1080, h:1350 },
+{ id: 61, title:"Crimson Bloom", category:"Colored", src:"img/color17.webp", desc:"Soft crimson tones illuminating face.", w:1080, h:1350 },
+{ id: 62, title:"Dark Spirit", category:"Portrait", src:"img/p16.webp", desc:"Charcoal shadows defining inner depth.", w:1080, h:1350 },
+{ id: 63, title:"Crimson Light", category:"Colored", src:"img/color18.webp", desc:"Bold red tones reflecting warmth.", w:1080, h:1350 },
+{ id: 64, title:"Craft Harmony", category:"Craft", src:"img/craft8.webp", desc:"Balanced craft with artistic flow.", w:1200, h:900 },
+{ id: 65, title:"Wall Form", category:"Wall", src:"img/wall-1.webp", desc:"Wall design with structural lines.", w:1200, h:900 },
+{ id: 66, title:"Golden Radiance", category:"Colored", src:"img/color11.webp", desc:"Golden tones shining with energy.", w:1080, h:1350 },
+{ id: 67, title:"Pastel Sketch", category:"Colored", src:"img/sketch.webp", desc:"Colored sketch mixing vibrance.", w:1080, h:1350 },
+{ id: 68, title:"Mandala Wall", category:"Wall", src:"img/wall-4.webp", desc:"Mandala-inspired wall pattern.", w:1200, h:1200 },
+{ id: 69, title:"Urban Flow", category:"Sketch", src:"img/sketch10.webp", desc:"City sketch with lively perspective.", w:1200, h:900 },
+{ id: 70, title:"Crimson Wall", category:"Wall", src:"img/wall-3.webp", desc:"Red-toned wall art with detail.", w:1080, h:1350 },
+{ id: 71, title:"Oceanic Calm", category:"Colored", src:"img/color9.webp", desc:"Cool aqua tones evoking calmness.", w:1080, h:1350 },
+{ id: 72, title:"Craft Vision", category:"Craft", src:"img/craft9.webp", desc:"Creative craftwork with bold texture.", w:1200, h:900 }
+
+    ];
+
+    // ====== 2) CONFIG ======
+    const MORE_ARTS_LINK = "all-arts.html"; // change to your page
+
+    // ====== 3) RENDER GRID ======
+    const grid = document.getElementById('grid');
+
+    function createCard(item, index){
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.tabIndex = 0; // focusable for keyboard
+  card.setAttribute('data-category', item.category);
+  card.setAttribute('data-index', index);
+
+  // Image
+  const img = document.createElement('img');
+  img.className = 'thumb';
+  img.src = item.src;
+  img.alt = `${item.title} – ${item.category}`;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+
+  // Overlay with title & description
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay';
+  overlay.innerHTML = `
+    <h3 class="overlay-title">${item.title}</h3>
+    <p class="overlay-desc">${item.desc}</p>
+  `;
+
+  card.appendChild(img);
+  card.appendChild(overlay);
+
+  // Click / keyboard events
+  card.addEventListener('click', () => openModal(index));
+  card.addEventListener('keydown', (e)=>{ 
+    if(e.key==='Enter' || e.key===' '){ 
+      e.preventDefault(); 
+      openModal(index); 
+    }
+  });
+
+  return card;
+}
+
+    function renderGrid(items){
+      grid.innerHTML = '';
+      items.forEach((item, i)=> grid.appendChild(createCard(item, i)));
+      // Add More Arts tile at the end
+      const more = document.createElement('article');
+      //more.className = 'card more-card';
+      const link = document.createElement('a');
+      link.href = MORE_ARTS_LINK;
+      //link.setAttribute('aria-label', 'View more artworks');
+     // link.innerHTML = `More Arts <span aria-hidden="true">→</span>`;
+      more.appendChild(link);
+      grid.appendChild(more);
+      observeReveal();
+    }
+
+    // ====== 4) SEARCH & FILTER ======
+    const searchInput = document.getElementById('searchInput');
+    const chips = document.querySelectorAll('.chip');
+
+    let activeFilter = 'all';
+
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = imageData.filter(it => {
+        const inCategory = activeFilter==='all' ? true : it.category === activeFilter;
+        const inSearch = (it.title + ' ' + it.desc).toLowerCase().includes(q);
+        return inCategory && inSearch;
+      });
+      renderGrid(filtered);
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', ()=>{
+        activeFilter = chip.dataset.filter;
+        chips.forEach(c=> c.setAttribute('aria-pressed','false'));
+        chip.setAttribute('aria-pressed','true');
+        applyFilters();
+        showToast(activeFilter==='all' ? 'Showing all' : `Filtered: ${activeFilter}`);
+      });
+    });
+    searchInput.addEventListener('input', ()=>applyFilters());
+
+    // ====== 5) MODAL VIEWER ======
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const closeBtn = document.getElementById('closeBtn');
+
+    let currentIndex = 0; // index within CURRENT filtered set
+    let currentList = [...imageData];
+
+    function syncCurrentList(){
+      const q = searchInput.value.trim().toLowerCase();
+      currentList = imageData.filter(it => {
+        const inCategory = activeFilter==='all' ? true : it.category === activeFilter;
+        const inSearch = (it.title + ' ' + it.desc).toLowerCase().includes(q);
+        return inCategory && inSearch;
+      });
+    }
+
+    function openModal(index){
+      syncCurrentList();
+      currentIndex = index;
+      if(currentIndex >= currentList.length) currentIndex = 0;
+      const item = currentList[currentIndex];
+      if(!item) return;
+      modalImg.src = item.src;
+      modalImg.alt = `${item.title} – ${item.category}`;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){ modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+    function showPrev(){ syncCurrentList(); currentIndex = (currentIndex - 1 + currentList.length) % currentList.length; openModal(currentIndex); }
+    function showNext(){ syncCurrentList(); currentIndex = (currentIndex + 1) % currentList.length; openModal(currentIndex); }
+
+    // Buttons
+    prevBtn.addEventListener('click', showPrev);
+    nextBtn.addEventListener('click', showNext);
+    closeBtn.addEventListener('click', closeModal);
+
+    // Keyboard
+    window.addEventListener('keydown', (e)=>{
+      if(!modal.classList.contains('open')) return;
+      if(e.key==='Escape') closeModal();
+      if(e.key==='ArrowLeft') showPrev();
+      if(e.key==='ArrowRight') showNext();
+    });
+
+    // Click outside to close
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+    // Touch swipe for mobile
+    let touchStartX = 0;
+    modal.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+    modal.addEventListener('touchend', (e)=>{
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if(Math.abs(dx) > 50){ dx > 0 ? showPrev() : showNext(); }
+    });
+
+    // ====== 6) NICE-TO-HAVE: reveal on scroll ======
+    function observeReveal(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(ent=>{
+          if(ent.isIntersecting){ ent.target.style.transition='transform .4s ease, opacity .4s ease'; ent.target.style.transform='translateY(0)'; ent.target.style.opacity='1'; obs.unobserve(ent.target); }
+        });
+      }, {threshold: .15});
+      document.querySelectorAll('.card').forEach(el=>{ el.style.transform='translateY(8px)'; el.style.opacity='.001'; obs.observe(el); });
+    }
+
+    // ====== 7) TOAST ======
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg){
+      clearTimeout(toastTimer);
+      toast.textContent = msg;
+      toast.classList.add('show');
+      toastTimer = setTimeout(()=> toast.classList.remove('show'), 1400);
+    }
+
+    // Init
+    renderGrid(imageData);
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

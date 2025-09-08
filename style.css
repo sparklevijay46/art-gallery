@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(200deg, #0d1f23, #132e35, #2d4a53, #69818d, #afb3b7, #5a636a);
+  background-size: 400% 400%;
+  color: #fff;
+  text-align: center;
+  animation: gradientback 10s infinite linear;
+}
+
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+    padding: 2rem;
+}
+
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  margin: 1rem 0 2rem;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  max-width: 600px;
+}
+
+/* Neon Gradient Text Animation */
+.hero h1 {
+  background: linear-gradient(
+    90deg,
+    #00f5ff, /* cyan */
+    #ff00ff, /* magenta */
+    #00ff88, /* mint green */
+    #ffea00, /* neon yellow */
+    #ff4500, /* neon orange */
+    #ff1493, /* deep pink */
+    #00f5ff  /* back to cyan for smooth looping */
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neonShift 10s infinite linear;
+}
+
+@keyframes neonShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Futuristic Button */
+.btn {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  box-shadow: 0 0 20px #6366f1;
+  transform: translateY(-3px);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+}
+.scroll-indicator span {
+  display: block;
+  width: 30px;
+  height: 50px;
+  border: 2px solid #60a5fa;
+  border-radius: 25px;
+  position: relative;
+}
+.scroll-indicator span::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #60a5fa;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: scroll 1.5s infinite;
+}
+@keyframes scroll {
+  0% { top: 10px; opacity: 1; }
+  50% { top: 25px; opacity: 0.5; }
+  100% { top: 35px; opacity: 0; }
+}
+main{
+  margin: 2.5rem 6rem;
+}
+  .container {
+  display: block;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  }
+    /* Controls */
+    .controls{display:grid; grid-template-columns: 1fr; gap:12px; margin:16px 0 8px}
+    @media (min-width:720px){ .controls{ grid-template-columns: 1fr auto; align-items:center } }
+    .search{display:flex; gap:8px; align-items:center; background:var(--panel); border:1px solid rgba(255,255,255,.08); padding:10px 12px; border-radius:12px}
+    .search input{flex:1; background:transparent; border:0; color:var(--text); outline:none}
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.02); font-size:.9rem; cursor:pointer; user-select:none; color: var(--text);}
+    .chip[aria-pressed="true"]{border-color:transparent; background:linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18))}
+
+    /* Grid */
+    .grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+    @media (min-width:680px){ .grid{ grid-template-columns: repeat(3, 1fr);} }
+    @media (min-width:1024px){ .grid{ grid-template-columns: repeat(4, 1fr);} }
+
+    .card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Zoom image */
+.card .thumb {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.02);
+  transition: transform 0.4s ease; /* smooth zoom */
+}
+
+.card:hover .thumb {
+  transform: scale(1.1);
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: 16px;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.overlay-desc {
+  font-size: 0.9rem;
+}
+
+
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 12, 0.86);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.modal.open {
+  display: flex;
+}
+.modal-content {
+  position: relative;
+  width: min(96vw, 1080px);
+  max-height: 88vh;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.modal-img {
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  display: block;
+  background: #0a0e13;
+}
+
+/* Info section below image */
+.modal-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+.modal-title {
+  font-weight: 700;
+}
+.modal-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Common button styling */
+.icon-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.icon-btn:hover {
+  background: rgba(0, 0, 0,0.5);
+}
+.icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+.close {
+  border-color: rgba(255, 107, 107, 0.3);
+}
+
+/* === Positioning for navigation & close buttons === */
+#closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+
+}
+
+#prevBtn,
+#nextBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+#prevBtn {
+  left: 10px;
+}
+#nextBtn {
+  right: 10px;
+}
+
+
+    /* Toast */
+    .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:3.8rem; background:rgba(0,0,0,.65); color:#fff; padding:10px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.1); font-size:.9rem; display:none; }
+    .toast.show{ display:block }
+
+    /* Visually hidden for a11y */
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+/* ✅ Mobile View (max-width: 480px) */
+@media (max-width: 480px) {
+  main{
+    margin: 2rem;
+  }
+  /* Controls stack neatly */
+  .controls {
+    grid-template-columns: 1fr;   /* always stacked */
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  /* Search bar more compact */
+  .search {
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .search input {
+    font-size: 0.9rem;
+  }
+
+  /* Chips wrap better */
+  .chips {
+    gap: 6px;
+  }
+  .chip {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  /* Grid: 2 cards per row on small screens */
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  /* Cards smaller for mobile */
+  .card {
+    border-radius: 12px;
+  
+  }
+  .card .thumb {
+    height: 130px;
+     /* smaller image height */
+  }
+  .meta {
+    font-size: 0.5rem;
+    padding: 6px 8px;
+  }
+  .badge {
+    display: none;
+  }
+
+  /* Modal shrinks nicely */
+  .modal-content {
+    width: 94vw;
+    max-height: 80vh;
+    border-radius: 12px;
+  }
+  .modal-img {
+    max-height: 60vh;
+  }
+  .modal-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+
+  /* Buttons touch-friendly but smaller */
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  #prevBtn, #nextBtn {
+    top: 48%;
+  }
+
+  /* Toast smaller */
+  .toast {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+}
+
